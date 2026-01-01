@@ -1,0 +1,78 @@
+timezone: "Australia/Brisbane"
+
+data:
+  dir: "data"
+  recursive: true
+  file_glob: "*.csv"
+  input_timezone: "Australia/Brisbane"
+
+bar:
+  expected_minutes: 5
+  drop_duplicates: true
+
+db:
+  canonical_timeframes: ["1min", "5min"]
+  ts_floor: "s"
+
+levels:
+  pdh_pdl_buffer_points: 0.0
+
+vwap:
+  source: "hlc3"
+  slope_lookback_bars: 6
+
+orbs:
+  - name: "ASIA_09"
+    start: "09:00"
+    end: "09:05"
+  - name: "ASIA_10"
+    start: "10:00"
+    end: "10:05"
+  - name: "ASIA_11"
+    start: "11:00"
+    end: "11:05"
+  - name: "LONDON_18"
+    start: "18:00"
+    end: "18:05"
+  - name: "NY_23"
+    start: "23:00"
+    end: "23:05"
+  - name: "NYSE_0030"
+    start: "00:30"
+    end: "00:35"
+
+trade_rules:
+  max_trades_per_orb: 2
+  require_close_outside_orb: true
+  retest_max_bars: 6
+
+labeling:
+  r_tp_multiples: [1.0, 2.0]
+  max_hold_bars: 48
+
+edge_miner:
+  min_count: 40
+  max_filters_per_combo: 3
+  top_n: 30
+
+filters:
+  - name: "VWAP_above"
+    col: "close_above_vwap"
+    op: "eq"
+    value: 1
+  - name: "VWAP_below"
+    col: "close_below_vwap"
+    op: "eq"
+    value: 1
+  - name: "VWAP_slope_up"
+    col: "vwap_slope"
+    op: "eq"
+    value: 1
+  - name: "VWAP_slope_down"
+    col: "vwap_slope"
+    op: "eq"
+    value: -1
+  - name: "Retest_hit"
+    col: "retest_hit"
+    op: "eq"
+    value: 1

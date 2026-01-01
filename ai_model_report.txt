@@ -1,0 +1,14 @@
+=== AI EDGE DISCOVERY REPORT ===
+Rows: 1,368
+X cols: 41 (numeric=34, cat=7)
+
+              precision    recall  f1-score   support
+
+           0     0.7960    0.8163    0.8060       196
+           1     0.7447    0.7192    0.7317       146
+
+    accuracy                         0.7749       342
+   macro avg     0.7704    0.7678    0.7689       342
+weighted avg     0.7741    0.7749    0.7743       342
+
+ROC-AUC: 0.8282
